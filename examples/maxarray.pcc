@@ -1,0 +1,19 @@
+// Fill an array and scan it. The claims are safety and termination; the value
+// of `best` is not proven, because the logic has no theory of arrays.
+fn main() -> int {
+  var a: int[4];
+  var i: int = 0;
+  var best: int = 0;
+  while (i < 4)
+    invariant 0 <= i && i <= 4
+    variant 4 - i
+  {
+    a[i] = 3 * i + 1;
+    if (a[i] > best) {
+      best = a[i];
+    }
+    i = i + 1;
+  }
+  print(best);
+  return best;
+}

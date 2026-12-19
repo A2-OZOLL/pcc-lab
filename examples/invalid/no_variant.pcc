@@ -1,0 +1,10 @@
+// Rejected: a loop with no variant cannot be proven to terminate.
+fn main() -> int {
+  var i: int = 0;
+  while (i < 3)
+    invariant i >= 0
+  {
+    i = i + 1;
+  }
+  return i;
+}

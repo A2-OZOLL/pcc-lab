@@ -1,0 +1,48 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-cov ruff build twine
+          pip install -e .
+      - name: Lint
+        run: ruff check src tests
+      - name: Test
+        run: pytest -q --cov=pcc --cov-report=term-missing
+      - name: Verify every example
+        run: |
+          for f in examples/*.pcc; do
+            pcc verify "$f" -o /tmp/example.cert.json
+            pcc check "$f" /tmp/example.cert.json
+            pcc run "$f" > /dev/null
+          done
+      - name: Reject every invalid example
+        run: |
+          for f in examples/invalid/*.pcc; do
+            if pcc verify "$f" -o /tmp/invalid.cert.json; then
+              echo "::error::$f verified but should not have"
+              exit 1
+            fi
+          done
+      - name: Bench
+        run: python bench/verify_bench.py
+      - name: Build and check the package
+        run: |
+          python -m build
+          python -m twine check dist/*

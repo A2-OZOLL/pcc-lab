@@ -1,0 +1,11 @@
+// Rejected: the postcondition is not implied by the precondition.
+fn half(n: int) -> int
+  requires n >= 0
+  ensures result >= n
+{
+  return n - 1;
+}
+
+fn main() -> int {
+  return half(4);
+}

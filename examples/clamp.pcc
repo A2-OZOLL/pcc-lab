@@ -1,0 +1,20 @@
+// A contract that is checked at every call site and at every return.
+fn clamp(x: int, lo: int, hi: int) -> int
+  requires lo <= hi
+  ensures result >= lo
+  ensures result <= hi
+{
+  if (x < lo) {
+    return lo;
+  }
+  if (x > hi) {
+    return hi;
+  }
+  return x;
+}
+
+fn main() -> int {
+  print(clamp(12, 0, 10));
+  print(clamp(-3, 0, 10));
+  return clamp(5, 0, 10);
+}

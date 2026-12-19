@@ -1,0 +1,26 @@
+// Euclid by repeated subtraction. The variant is what makes this a
+// termination proof and not just a safety proof.
+fn gcd(a: int, b: int) -> int
+  requires a > 0
+  requires b > 0
+  ensures result > 0
+{
+  var x: int = a;
+  var y: int = b;
+  while (x != y)
+    invariant x > 0 && y > 0
+    variant x + y
+  {
+    if (x > y) {
+      x = x - y;
+    } else {
+      y = y - x;
+    }
+  }
+  return x;
+}
+
+fn main() -> int {
+  print(gcd(48, 18));
+  return gcd(48, 18);
+}

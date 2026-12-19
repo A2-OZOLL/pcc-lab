@@ -1,0 +1,5 @@
+// Rejected by the type checker: `x` is read before it is assigned.
+fn main() -> int {
+  var x: int;
+  return x;
+}

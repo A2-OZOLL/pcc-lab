@@ -1,0 +1,6 @@
+// Rejected: the divisor is not proven non-zero.
+fn main() -> int {
+  var a: int = 10;
+  var b: int = 0;
+  return a / b;
+}

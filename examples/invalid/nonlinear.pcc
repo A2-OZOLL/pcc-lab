@@ -1,0 +1,7 @@
+// Rejected: multiplying two variables leaves the linear fragment.
+fn main() -> int {
+  var x: int = 2;
+  var y: int = 3;
+  var z: int = x * y;
+  return z;
+}

@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcc-lab"
+version = "0.1.0"
+description = "A tiny proof-carrying code lab: a language, a compiler, and a verifier that emits machine-checkable certificates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Simo Ka", email = "Simo.elkassar@gmail.com" }]
+keywords = [
+  "proof-carrying-code",
+  "formal-verification",
+  "compilers",
+  "static-analysis",
+  "education",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/simomistralii/pcc-lab"
+Repository = "https://github.com/simomistralii/pcc-lab"
+Issues = "https://github.com/simomistralii/pcc-lab/issues"
+Changelog = "https://github.com/simomistralii/pcc-lab/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pcc = "pcc.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.6", "build", "twine"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pcc = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = ["SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

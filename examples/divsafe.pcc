@@ -1,0 +1,22 @@
+// Division is verified for a non-zero divisor. The quotient itself is opaque:
+// the logic has no integer division, so nothing is claimed about its value.
+fn div(a: int, b: int) -> int
+  requires b > 0
+{
+  return a / b;
+}
+
+fn guarded(a: int, b: int) -> int
+  requires b >= -1
+{
+  if (b == 0) {
+    return 0;
+  }
+  return a / b;
+}
+
+fn main() -> int {
+  print(div(7, 2));
+  print(guarded(7, 0));
+  return 0;
+}
