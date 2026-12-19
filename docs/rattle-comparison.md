@@ -38,6 +38,30 @@ None of that is what this repository does. Side by side:
 | Speed | debug builds ten times faster than Rust is a stated goal, with under 100 ms from an edit to a binary | 1 to 16 ms to verify the examples in this repository |
 | Maturity | research preview, roughly 19,000 stars and 221 open issues at the time of writing, explicitly not maintained | one author, one day old, no outside contributors |
 
+## The other three tools in the README table
+
+The README puts Rattle next to Dafny, Why3 and Frama-C. The facts there come
+from each project's own documentation, read on 19 December 2026:
+
+- **Dafny** describes itself as a verification-aware programming language with a
+  static verifier, and it compiles to C#, Go, Python, Java and JavaScript. Its
+  installation page says the Z3 executable ships with Dafny and is what
+  verification needs, so a Dafny proof is a solver's answer, not a proof term a
+  third party re-checks.
+- **Why3** is a platform for deductive verification with its own language,
+  WhyML, and it "relies on external theorem provers, both automated and
+  interactive, to discharge verification conditions". It can extract OCaml, and
+  it is used as an intermediate language for Rust, OCaml and Ada.
+- **Frama-C**'s WP plugin proves ACSL contracts for all executions of a C
+  program, by weakest-precondition calculus, and "relies on external automated
+  provers and proof assistants" (it recommends Alt-Ergo, Coq, Z3 and CVC4, plus
+  anything Why3 supports).
+
+All three prove more than this lab, on real languages, with years of engineering
+behind them. The axis where this lab differs is not capability but the shape of
+the artifact: a certificate a reader can check by hand, and a checker with no
+solver inside it.
+
 ## What this lab would need to become more like Rattle
 
 Being specific is more useful than being modest:

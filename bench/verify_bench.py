@@ -43,8 +43,15 @@ def main() -> int:
             print(f"{path.name}: does not verify", file=sys.stderr)
             return 1
         certificate = result.certificate
-        verify_min, verify_med = timeit(lambda: verify_source(source, path.name))
-        check_med, _ = timeit(lambda: check_certificate(source, certificate, path.name))
+        name = path.name
+        verify_min, verify_med = timeit(
+            lambda source=source, name=name: verify_source(source, name)
+        )
+        check_med, _ = timeit(
+            lambda source=source, name=name, cert=certificate: check_certificate(
+                source, cert, name
+            )
+        )
         rows.append(
             (
                 path.name,

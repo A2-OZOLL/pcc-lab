@@ -17,7 +17,7 @@ an idea that Rattle implements at research scale.
 | --- | --- |
 | Version | 0.1.0, first release |
 | Tests | 229, all passing |
-| Coverage of `src/pcc` | 92% |
+| Coverage of `src/pcc` | 92%, measured with `python -m pytest --cov=pcc --cov-report=term-missing` |
 | Source lines (package) | about 3,400 |
 | Test lines | about 1,300 |
 | Examples that verify | 6, producing 92 claims in total |
