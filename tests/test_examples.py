@@ -64,3 +64,10 @@ def test_wrong_ensures_is_rejected_for_ensures():
     result = verify_source(source)
     assert not result.ok
     assert {f.vc.kind for f in result.failures} == {"ensures"}
+
+
+def test_missing_requires_is_rejected_for_requires():
+    source = (INVALID / "missing_requires.pcc").read_text(encoding="utf-8")
+    result = verify_source(source)
+    assert not result.ok
+    assert {f.vc.kind for f in result.failures} == {"requires"}
